@@ -34,7 +34,7 @@
     "multiformats": "^14.0.0"
   },
   "devDependencies": {
-    "@ipld/dag-cbor": "^10.0.1",
+    "@ipld/dag-cbor": "^11.0.0",
     "@rvagg/chai-as-promised": "^8.0.2",
     "@semantic-release/changelog": "^7.0.0",
     "@semantic-release/commit-analyzer": "^13.0.1",
