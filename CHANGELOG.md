@@ -1,3 +1,10 @@
+## [3.1.18](https://github.com/rvagg/js-ipld-hashmap/compare/v3.1.17...v3.1.18) (2026-12-01)
+
+### Trivial Changes
+
+* **deps-dev:** bump semantic-release from 25.0.9 to 26.0.1 ([#103](https://github.com/rvagg/js-ipld-hashmap/issues/103)) ([de3f673](https://github.com/rvagg/js-ipld-hashmap/commit/de3f673c73121ea7e0653cac1cafae0f2f97dcf0))
+* **deps:** bump the github-actions-minor-patch group with 2 updates ([#101](https://github.com/rvagg/js-ipld-hashmap/issues/101)) ([241f82d](https://github.com/rvagg/js-ipld-hashmap/commit/241f82d5d82c1526d74dc09485d8ce068e49fd57))
+
 ## [3.1.17](https://github.com/rvagg/js-ipld-hashmap/compare/v3.1.16...v3.1.17) (2026-10-19)
 
 ### Trivial Changes
