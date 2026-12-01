@@ -1,3 +1,9 @@
+## [3.1.19](https://github.com/rvagg/js-ipld-hashmap/compare/v3.1.18...v3.1.19) (2026-12-01)
+
+### Trivial Changes
+
+* **deps-dev:** bump @ipld/dag-cbor from 10.0.2 to 11.0.0 ([#104](https://github.com/rvagg/js-ipld-hashmap/issues/104)) ([b9917b6](https://github.com/rvagg/js-ipld-hashmap/commit/b9917b6165185923a7af473f96fbfe0f75908cb0))
+
 ## [3.1.18](https://github.com/rvagg/js-ipld-hashmap/compare/v3.1.17...v3.1.18) (2026-12-01)
 
 ### Trivial Changes
