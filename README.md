@@ -82,6 +82,12 @@ Be aware that each mutation operation will create at least one new block, stored
 
 ### Contents
 
+ * [`IAMap<V>`](#IAMap__V__)
+ * [`Store<V>`](#Store__V__)
+ * [`MultihashHasher`](#MultihashHasher)
+ * [`HashMap<V>`](#HashMap__V__)
+ * [`CreateOptions<Codec,V>`](#CreateOptions__Codec__V__)
+ * [`SignalOptions`](#SignalOptions)
  * [`class HashMap`](#HashMap)
  * [`async HashMap#get(key[, options])`](#HashMap_get)
  * [`async HashMap#has(key[, options])`](#HashMap_has)
@@ -91,11 +97,29 @@ Be aware that each mutation operation will create at least one new block, stored
  * [`async HashMap#values([options])`](#HashMap_values)
  * [`async HashMap#keys([options])`](#HashMap_keys)
  * [`async HashMap#keysRaw([options])`](#HashMap_keysRaw)
- * [`async * HashMapImpl#entries()`](#HashMapImpl_entries)
- * [`async * HashMapImpl#entriesRaw()`](#HashMapImpl_entriesRaw)
+ * [`async HashMap#entries([options])`](#HashMap_entries)
+ * [`async HashMap#entriesRaw([options])`](#HashMap_entriesRaw)
  * [`async HashMap#cids([options])`](#HashMap_cids)
  * [`async HashMapImpl.create(loader, options)`](#HashMapImpl__create)
  * [`async HashMapImpl.load(loader, root, options)`](#HashMapImpl__load)
+
+<a name="IAMap__V__"></a>
+### `IAMap<V>`
+
+<a name="Store__V__"></a>
+### `Store<V>`
+
+<a name="MultihashHasher"></a>
+### `MultihashHasher`
+
+<a name="HashMap__V__"></a>
+### `HashMap<V>`
+
+<a name="CreateOptions__Codec__V__"></a>
+### `CreateOptions<Codec,V>`
+
+<a name="SignalOptions"></a>
+### `SignalOptions`
 
 <a name="HashMap"></a>
 ### `class HashMap`
@@ -127,7 +151,7 @@ Properties:
 * `key` `(string|Uint8Array)`: The key of the key/value pair entry to look up in this HashMap.
 * `options` `(SignalOptions, optional)`: Optional parameters. `signal` can be used to abort the operation.
 
-* Returns:  `Promise<(V|undefined)>`: The value (of template type `V`) stored for the given `key` which may be any type serializable
+* Returns: `Promise<(V|undefined)>`: The value (of template type `V`) stored for the given `key` which may be any type serializable
   by IPLD, or a CID to an existing IPLD object. This should match what was provided by
   [`HashMap#set`](#HashMap_set) as the `value` for this `key`. If the `key` is not stored in this HashMap,
   `undefined` will be returned.
@@ -140,7 +164,7 @@ Fetches the value of the provided `key` stored in this HashMap, if it exists.
 * `key` `(string|Uint8Array)`: The key of the key/value pair entry to look up in this HashMap.
 * `options` `(SignalOptions, optional)`: Optional parameters. `signal` can be used to abort the operation.
 
-* Returns:  `Promise<boolean>`: `true` if the `key` exists in this HashMap, `false` otherwise.
+* Returns: `Promise<boolean>`: `true` if the `key` exists in this HashMap, `false` otherwise.
 
 Check whether the provided `key` exists in this HashMap. The equivalent of performing
 `map.get(key) !== undefined`.
@@ -150,7 +174,7 @@ Check whether the provided `key` exists in this HashMap. The equivalent of perfo
 
 * `options` `(SignalOptions, optional)`: Optional parameters. `signal` can be used to abort the operation.
 
-* Returns:  `Promise<number>`: An integer greater than or equal to zero indicating the number of key/value pairse stored
+* Returns: `Promise<number>`: An integer greater than or equal to zero indicating the number of key/value pairse stored
   in this HashMap.
 
 Count the number of key/value pairs stored in this HashMap.
@@ -163,7 +187,7 @@ Count the number of key/value pairs stored in this HashMap.
   serialized inline via IPLD or a CID pointing to another object.
 * `options` `(SignalOptions, optional)`: Optional parameters. `signal` can be used to abort the operation.
 
-* Returns:  `Promise<void>`
+* Returns: `Promise<void>`
 
 Add a key/value pair to this HashMap. The value may be any object that can be serialized by
 IPLD, or a CID to a more complex (or larger) object. [`HashMap#get`](#HashMap_get) operations on the
@@ -184,7 +208,7 @@ persistence is required.
 * `key` `(string|Uint8Array)`: The key of the key/value pair entry to remove from this HashMap.
 * `options` `(SignalOptions, optional)`: Optional parameters. `signal` can be used to abort the operation.
 
-* Returns:  `Promise<void>`
+* Returns: `Promise<void>`
 
 Remove a key/value pair to this HashMap.
 
@@ -201,7 +225,7 @@ persistence is required.
 
 * `options` `(SignalOptions, optional)`: Optional parameters. `signal` can be used to abort the operation.
 
-* Returns:  `AsyncIterable<V>`: An async iterator that yields values (of template type `V`) of the type stored in this
+* Returns: `AsyncIterable<V>`: An async iterator that yields values (of template type `V`) of the type stored in this
   collection, either inlined objects or CIDs.
 
 Asynchronously emit all values that exist within this HashMap collection.
@@ -214,7 +238,7 @@ many block loads from the backing store if the collection is large.
 
 * `options` `(SignalOptions, optional)`: Optional parameters. `signal` can be used to abort the operation.
 
-* Returns:  `AsyncIterable<string>`: An async iterator that yields string keys stored in this collection.
+* Returns: `AsyncIterable<string>`: An async iterator that yields string keys stored in this collection.
 
 Asynchronously emit all keys that exist within this HashMap collection **as strings** rather
 than the stored bytes.
@@ -227,7 +251,7 @@ collection so may result in many block loads from the backing store if the colle
 
 * `options` `(SignalOptions, optional)`: Optional parameters. `signal` can be used to abort the operation.
 
-* Returns:  `AsyncIterable<Uint8Array>`: An async iterator that yields string keys stored in this collection.
+* Returns: `AsyncIterable<Uint8Array>`: An async iterator that yields string keys stored in this collection.
 
 Asynchronously emit all keys that exist within this HashMap collection **as their raw bytes**
 rather than being converted to a string.
@@ -235,18 +259,46 @@ rather than being converted to a string.
 This will cause a full traversal of all nodes that make up this collection so may result in
 many block loads from the backing store if the collection is large.
 
-<a name="HashMapImpl_entries"></a>
-### `async * HashMapImpl#entries()`
+<a name="HashMap_entries"></a>
+### `async HashMap#entries([options])`
 
-<a name="HashMapImpl_entriesRaw"></a>
-### `async * HashMapImpl#entriesRaw()`
+* `options` `(SignalOptions, optional)`: Optional parameters. `signal` can be used to abort the operation.
+
+* Returns: `AsyncIterable<[string, V]>`: An async iterator that yields key/value pair tuples.
+
+Asynchronously emit all key/value pairs that exist within this HashMap collection. Keys will be
+given **as strings** rather than their raw byte form as stored.
+
+This will cause a full traversal of all nodes that make up this collection so may result in
+many block loads from the backing store if the collection is large.
+
+Entries are returned in tuple form like
+[Map#entries()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/entries),
+an array of key/value pairs where element `0` is the key and `1` is the value.
+
+<a name="HashMap_entriesRaw"></a>
+### `async HashMap#entriesRaw([options])`
+
+* `options` `(SignalOptions, optional)`: Optional parameters. `signal` can be used to abort the operation.
+
+* Returns: `AsyncIterable<[Uint8Array, V]>`: An async iterator that yields key/value pair tuples.
+
+Asynchronously emit all key/value pairs that exist within this HashMap collection. Keys will be
+given **as raw bytes** as stored rather than being converted to strings.
+
+This will cause a full traversal of all nodes that make up this collection so may result in
+many block loads from the backing store if the collection is large.
+
+Entries are returned in tuple form like
+[Map#entries()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/entries),
+an array of key/value pairs where element `0` is the key and `1` is the value.
 
 <a name="HashMap_cids"></a>
 ### `async HashMap#cids([options])`
 
 * `options` `(SignalOptions, optional)`: Optional parameters. `signal` can be used to abort the operation.
 
-* Returns:  `AsyncIterable<CID>`: An async iterator that yields CIDs for the blocks that comprise this HashMap.
+* Returns: `AsyncIterable<CID>`: An async iterator that yields CIDs for the blocks that comprise this HashMap.
 
 Asynchronously emit all CIDs for blocks that make up this HashMap.
 
@@ -261,7 +313,7 @@ many block loads from the backing store if the collection is large.
 * `options` `(CreateOptions<Codec, V>)`: Options for the HashMap. Defaults are provided but you can tweak
   behavior according to your needs with these options.
 
-* Returns:  `Promise<HashMap<V>>`: - A HashMap instance, either loaded from an existing root block CID, or a new,
+* Returns: `Promise<HashMap<V>>`: - A HashMap instance, either loaded from an existing root block CID, or a new,
   empty HashMap if no CID is provided.
 
 Create a new [`HashMap`](#HashMap) instance, beginning empty, or loading from existing data in a
@@ -281,7 +333,7 @@ provided raw bytes of a block (`block`) and store it with the associated CID.
   data.
 * `options` `(CreateOptions<Codec, V>)`
 
-* Returns:  `Promise<HashMap<V>>`
+* Returns: `Promise<HashMap<V>>`
 
 ## License and Copyright
 
