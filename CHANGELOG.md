@@ -1,3 +1,9 @@
+## [3.1.20](https://github.com/rvagg/js-ipld-hashmap/compare/v3.1.19...v3.1.20) (2026-12-04)
+
+### Trivial Changes
+
+* **deps:** bump the github-actions-minor-patch group with 2 updates ([#106](https://github.com/rvagg/js-ipld-hashmap/issues/106)) ([fb1b099](https://github.com/rvagg/js-ipld-hashmap/commit/fb1b099ce9d3550204ff3496b89450e8d0c413f9))
+
 ## [3.1.19](https://github.com/rvagg/js-ipld-hashmap/compare/v3.1.18...v3.1.19) (2026-12-01)
 
 ### Trivial Changes
