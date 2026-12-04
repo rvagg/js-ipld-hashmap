@@ -1,3 +1,9 @@
+## [3.1.21](https://github.com/rvagg/js-ipld-hashmap/compare/v3.1.20...v3.1.21) (2026-12-04)
+
+### Trivial Changes
+
+* **deps-dev:** bump jsdoc4readme from 1.4.0 to 2.0.2 ([#105](https://github.com/rvagg/js-ipld-hashmap/issues/105)) ([3345540](https://github.com/rvagg/js-ipld-hashmap/commit/3345540c89ae103407e8840315db4e6e9069ec24))
+
 ## [3.1.20](https://github.com/rvagg/js-ipld-hashmap/compare/v3.1.19...v3.1.20) (2026-12-04)
 
 ### Trivial Changes
